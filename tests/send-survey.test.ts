@@ -16,7 +16,6 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { GetMyOpinion, N8N_RETRY_SUFFIX } from '../nodes/GetMyOpinion/GetMyOpinion.node';
 
-import { readFileSync } from 'node:fs';
 
 const ENV_VAR = 'GMO_API_BASE_URL';
 
@@ -105,14 +104,7 @@ describe('GetMyOpinion node description', () => {
   it('declares the package node identity and credential requirement', () => {
     expect(node.description.name).toBe('getMyOpinion');
     expect(node.description.displayName).toBe('GetMyOpinion');
-    // The icon is the base64 data URI of assets/getmyopinion.svg — asserting
-    // against the file keeps the two from drifting apart.
-    expect(node.description.icon).toBe(
-      'data:image/svg+xml;base64,' +
-        readFileSync(
-          new URL('../assets/getmyopinion.svg', import.meta.url),
-        ).toString('base64'),
-    );
+    expect(node.description.icon).toBe('file:getmyopinion.svg');
     expect(node.description.version).toBe(1);
     expect(node.description.group).toEqual(['transform']);
     expect(node.description.inputs).toEqual(['main']);

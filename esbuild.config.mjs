@@ -38,8 +38,8 @@ await esbuild
   })
   .catch(() => process.exit(1));
 
-// esbuild does not copy assets referenced through data URIs; the icon base64
-// in the node description is generated from this SVG at development time.
+// esbuild does not copy assets referenced only through `icon: 'file:…'`;
+// ship the SVG next to each bundle so the icons resolve from dist.
 const iconTarget = join(
   packageRoot,
   'dist/nodes/GetMyOpinion/getmyopinion.svg',
